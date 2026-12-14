@@ -170,8 +170,8 @@ export default function Projects() {
               Client work<span className="text-accent">.</span>
             </h2>
             <p className="text-white/70">
-              Freelance projects I&apos;ve delivered alongside my full-time
-              roles.
+              Freelance projects for clients in Dubai and the Gulf, and my
+              own store, alongside my full-time role.
             </p>
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -185,6 +185,9 @@ export default function Projects() {
                   <span className="text-white/55 text-sm">{work.year}</span>
                 </div>
                 <h3 className="text-2xl font-bold text-white">{work.title}</h3>
+                {work.status && (
+                  <p className="text-white/55 text-sm -mt-2">{work.status}</p>
+                )}
                 <p className="text-white/70 leading-relaxed">{work.description}</p>
                 <ul className="flex flex-col gap-2 flex-1">
                   {work.highlights.map((point, i) => (
