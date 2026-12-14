@@ -69,7 +69,7 @@ const experience: { title: string; description: string; items: ExperienceItem[] 
         "Gulf consulting firm: video-led website with separate desktop and phone films, built with my own Swift video tools and hosted on Cloudflare Pages.",
         "The Wearable Art: redesign prototype of my own Shopify jewellery store, built on its live product data.",
         "Meta ad creatives (Reels, carousel and image ads) for my web studio, rendered with Swift and headless Chrome.",
-        "Also delivered website and marketing work for Bawa Fitness and DaylyBody.",
+        "Designed the whole website for Bawa Fitness, and for DaylyBody designed the website, configured its Shopify store and integrated Razorpay payments.",
       ],
     },
     {
