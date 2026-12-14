@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/tooltip";
 import { projects } from "@/lib/projects";
 import { samples } from "@/lib/samples";
+import { clientWork } from "@/lib/clientWork";
 
 export default function Projects() {
   const [active, setActive] = useState(0);
@@ -160,6 +161,54 @@ export default function Projects() {
               </div>
             </div>
           )}
+        </div>
+
+        {/* client work */}
+        <div className="mt-24 xl:mt-32" id="client-work">
+          <div className="max-w-[640px] mb-10">
+            <h2 className="h2 mb-4">
+              Client work<span className="text-accent">.</span>
+            </h2>
+            <p className="text-white/70">
+              Freelance projects I&apos;ve delivered alongside my full-time
+              roles.
+            </p>
+          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {clientWork.map((work) => (
+              <li
+                key={work.slug}
+                className="flex flex-col gap-4 p-8 rounded-xl bg-[#27272c] border border-white/10"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-accent text-xs uppercase tracking-[3px]">{work.kind}</p>
+                  <span className="text-white/55 text-sm">{work.year}</span>
+                </div>
+                <h3 className="text-2xl font-bold text-white">{work.title}</h3>
+                <p className="text-white/70 leading-relaxed">{work.description}</p>
+                <ul className="flex flex-col gap-2 flex-1">
+                  {work.highlights.map((point, i) => (
+                    <li key={i} className="flex gap-3 text-sm text-white/70 leading-relaxed">
+                      <span className="text-accent shrink-0">&#8250;</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-accent">{work.stack.join(", ")}</p>
+                {work.live && (
+                  <a
+                    href={work.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-white font-semibold hover:text-accent transition-colors"
+                  >
+                    Visit the site
+                    <BsArrowUpRight className="text-accent" aria-hidden="true" />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* sample websites */}
