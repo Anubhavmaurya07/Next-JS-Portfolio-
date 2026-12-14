@@ -17,7 +17,9 @@ export default function Home() {
 
           {/* text */}
           <div className="text-center xl:text-left order-2 xl:order-none">
-            <span className="text-xl">Websites, Apps &amp; Software for Every Business</span>
+            <span className="text-xl text-white/80">
+              I build the booking systems, CRMs and websites businesses run on every day.
+            </span>
             <h1 className="h1 mb-6">
               Hello I&apos;m <br /> <span className="text-accent">
                 <Typewriter />
@@ -27,13 +29,17 @@ export default function Home() {
               I build websites, mobile apps and custom software for every kind
               of business — shops, clinics, restaurants, schools and startups.
               Software I built is used every day by a travel company across
-              five branches in three countries.
+              five branches in three countries.{" "}
+              <span className="text-accent">Now taking freelance projects.</span>
             </p>
             {/* buttons and socials */}
             <div className="flex flex-col xl:flex-row items-center gap-6 xl:gap-8">
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 <Button asChild size={"lg"}>
                   <Link href="/contact">Get a free quote</Link>
+                </Button>
+                <Button asChild variant={"outline"} size={"lg"}>
+                  <Link href="/projects#client-work">See my work</Link>
                 </Button>
                 <Button asChild variant={"outline"} size={"lg"} className="gap-2">
                   <a href={siteConfig.cv} download>

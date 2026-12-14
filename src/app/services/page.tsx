@@ -4,7 +4,14 @@ import { BsArrowDownRight } from 'react-icons/bs'
 import { FaWhatsapp, FaCheck } from 'react-icons/fa';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { contactHref, packages, services } from '@/lib/services';
+import {
+  contactHref,
+  freelanceRates,
+  freelanceSkills,
+  freelanceSteps,
+  packages,
+  services,
+} from '@/lib/services';
 import { whatsappLink } from '@/lib/site';
 
 // Written for business owners: what they get and why it helps, in plain words.
@@ -128,6 +135,83 @@ export default function Services() {
                   backups, hosting and fixes handled for you. Already have a
                   website someone else built? The care plan covers that too.
                 </p>
+              </div>
+
+              {/* freelance: for clients hiring by the hour, in India or abroad */}
+              <div className='mt-20 xl:mt-28' id='hire'>
+                <div className='mb-10 max-w-[720px]'>
+                  <h2 className='h2 mb-4'>Hire me for freelance work<span className='text-accent'>.</span></h2>
+                  <p className='text-white/70'>
+                    I take on freelance projects for clients in India and abroad.
+                    I&apos;m a full-stack developer in Mumbai (IST, UTC+5:30), and
+                    the software I build runs a travel company&apos;s bookings,
+                    sales and accounts every day.
+                  </p>
+                </div>
+
+                <div className='grid grid-cols-1 lg:grid-cols-3 gap-6'>
+                  {/* what I help with */}
+                  <div className='flex flex-col gap-5 p-8 rounded-xl bg-[#27272c] border border-white/10'>
+                    <h3 className='text-2xl font-bold'>What I can help with</h3>
+                    <ul className='flex flex-col gap-4'>
+                      {freelanceSkills.map((skill) => (
+                        <li key={skill.title} className='flex gap-3'>
+                          <FaCheck className='text-accent mt-1 shrink-0' aria-hidden='true' />
+                          <span className='text-white/80'>
+                            <span className='font-semibold text-white'>{skill.title}:</span>{' '}
+                            {skill.detail}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* how it works */}
+                  <div className='flex flex-col gap-5 p-8 rounded-xl bg-[#27272c] border border-white/10'>
+                    <h3 className='text-2xl font-bold'>How it works</h3>
+                    <ol className='flex flex-col gap-4'>
+                      {freelanceSteps.map((step, i) => (
+                        <li key={step.title} className='flex gap-3'>
+                          <span className='text-accent font-bold shrink-0'>{i + 1}.</span>
+                          <span className='text-white/80'>
+                            <span className='font-semibold text-white'>{step.title}:</span>{' '}
+                            {step.detail}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  {/* rates */}
+                  <div className='flex flex-col gap-5 p-8 rounded-xl bg-[#27272c] border border-accent'>
+                    <h3 className='text-2xl font-bold'>Rates</h3>
+                    <ul className='flex flex-col gap-4 flex-1'>
+                      {freelanceRates.map((rate) => (
+                        <li key={rate.label} className='flex flex-col'>
+                          <span className='text-white/70 text-sm'>{rate.label}</span>
+                          <span className='text-2xl font-extrabold text-accent'>{rate.value}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className='flex flex-col gap-3'>
+                      <Link
+                        href={contactHref('Something else')}
+                        className='inline-flex items-center justify-center h-[48px] px-6 rounded-full font-semibold bg-accent text-primary hover:bg-accent-hover transition-colors'
+                      >
+                        Get a free quote
+                      </Link>
+                      <a
+                        href={whatsappLink("Hi Anubhav, I'd like to hire you for a freelance project. Can we talk?")}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='inline-flex items-center justify-center gap-2 h-[48px] px-6 rounded-full font-semibold border border-accent text-accent hover:bg-accent hover:text-primary transition-colors'
+                      >
+                        <FaWhatsapp className='text-xl' aria-hidden='true' />
+                        Chat on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
           </motion.div>
         </div>

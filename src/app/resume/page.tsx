@@ -60,6 +60,19 @@ const experience: { title: string; description: string; items: ExperienceItem[] 
   description : `Full Stack Developer with ${yearsOfExperience()}+ years of hands-on experience building scalable web applications — from REST API design and MongoDB optimisation through to performance-tuned React frontends.`,
   items : [
     {
+      company : "Freelance",
+      position : "Freelance Web Developer",
+      duration : "Oct 2026 - Present",
+      points : [
+        "Off Route (Dubai): Next.js brand website with an interactive 3D product bottle and a scroll-driven photo and video story. In progress.",
+        "SFR Management Solutions: 8-page redesign of a certification and audit consultancy website, in two design directions, with desktop and mobile previews.",
+        "Gulf consulting firm: video-led website with separate desktop and phone films, built with my own Swift video tools and hosted on Cloudflare Pages.",
+        "The Wearable Art: redesign prototype of my own Shopify jewellery store, built on its live product data.",
+        "Meta ad creatives (Reels, carousel and image ads) for my web studio, rendered with Swift and headless Chrome.",
+        "Also delivered website and marketing work for Bawa Fitness and DaylyBody.",
+      ],
+    },
+    {
       company : "Travkings Tours and Travels",
       position : "Senior Software Engineer",
       duration : "Apr 2026 - Present",

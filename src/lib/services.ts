@@ -72,7 +72,7 @@ export const packages: {
   {
     name: "Starter Website",
     forWho: "For a shop, clinic or salon that needs to be found online.",
-    price: null,
+    price: "From ₹9,999",
     features: [
       "One-page website that looks great on phones",
       "Call and WhatsApp buttons",
@@ -85,7 +85,7 @@ export const packages: {
   {
     name: "Business Website",
     forWho: "For a business that wants to show its services, photos and reviews.",
-    price: null,
+    price: "From ₹24,999",
     popular: true,
     features: [
       "Up to 5 pages — Home, About, Services, Gallery, Contact",
@@ -99,7 +99,7 @@ export const packages: {
   {
     name: "Custom Software & Apps",
     forWho: "For a business that has outgrown Excel sheets and WhatsApp groups.",
-    price: null,
+    price: "From ₹75,000",
     features: [
       "Mobile app, booking system, CRM or admin dashboard",
       "Built around how your team actually works",
@@ -108,5 +108,52 @@ export const packages: {
       "A free call first to plan exactly what you need",
     ],
     service: "Custom Software (CRM, booking, dashboard)",
+  },
+];
+
+// Freelance terms for clients hiring by the hour or by project, including
+// clients outside India. Shown on the services page under "Hire me".
+export const freelanceRates = [
+  { label: "Clients outside India", value: "$30 / hour" },
+  { label: "Clients in India", value: "₹1,500 / hour" },
+  { label: "Fixed-price projects", value: "Quoted after a free call" },
+];
+
+export const freelanceSkills: { title: string; detail: string }[] = [
+  {
+    title: "Web apps and dashboards",
+    detail: "React, Next.js, Node.js and MongoDB, from first version to launch.",
+  },
+  {
+    title: "API integrations",
+    detail:
+      "Flight supplier APIs, WhatsApp Business, Microsoft Graph email, and booking and payment flows.",
+  },
+  {
+    title: "Shopify stores",
+    detail: "Store setup, product catalogues, theme fixes and speed.",
+  },
+  {
+    title: "Fixes and upkeep",
+    detail: "Bug fixes, speed work and monthly care, including sites someone else built.",
+  },
+];
+
+export const freelanceSteps: { title: string; detail: string }[] = [
+  {
+    title: "Free call",
+    detail: "You tell me what you need, and I ask the questions that matter.",
+  },
+  {
+    title: "Written quote",
+    detail: "A fixed price or an hourly estimate, with a timeline, before any work starts.",
+  },
+  {
+    title: "Milestones",
+    detail: "You see working progress at each step and pay per milestone.",
+  },
+  {
+    title: "Handover",
+    detail: "Code, logins and a short guide, so the work stays yours.",
   },
 ];
