@@ -1,27 +1,35 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Hedvig_Letters_Serif } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import Header from "@/components/Header";
-import PageTransition from "@/components/PageTransition";
-import StairTransition from "@/components/StairTransition";
+import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ReactQueryProvider from "@/lib/ReactQueryProvider";
 import { siteConfig } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const jetbrainsMono = JetBrains_Mono({
+// Studio type: Hedvig Letters Serif for heads, figures and the wordmark;
+// Geist for everything else. Both feed the tokens in tokens.css.
+const hedvig = Hedvig_Letters_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-jetbrainsMono"
+  variable: "--font-hedvig",
 });
+
+// Runs before first paint. `js` lets motion start hero pieces hidden; if GSAP
+// has not taken over 2.5s later, `js-ready` makes everything show anyway.
+const motionSafety =
+  'document.documentElement.classList.add("js");' +
+  'setTimeout(function(){document.documentElement.classList.add("js-ready")},2500);';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.role}`,
-    template: `%s — ${siteConfig.name}`,
+    default: `${siteConfig.name}, ${siteConfig.role}`,
+    template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
@@ -49,12 +57,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.role}`,
+    title: `${siteConfig.name}, ${siteConfig.role}`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.role}`,
+    title: `${siteConfig.name}, ${siteConfig.role}`,
     description: siteConfig.description,
   },
   robots: {
@@ -75,8 +83,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={jetbrainsMono.variable}>
+    <html
+      lang="en"
+      className={`${hedvig.variable} ${GeistSans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionSafety }} />
+      </head>
+      <body>
         {/* Person structured data — lets search engines tie this site to the
             same identity as the linked LinkedIn and GitHub profiles. */}
         <script
@@ -102,10 +117,8 @@ export default function RootLayout({
         />
         <ReactQueryProvider>
           <Header />
-          <StairTransition />
-          <PageTransition>
-            {children}
-          </PageTransition>
+          {children}
+          <Footer />
         </ReactQueryProvider>
         <WhatsAppButton />
         <Analytics />

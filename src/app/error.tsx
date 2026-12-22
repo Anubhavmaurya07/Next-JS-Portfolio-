@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { whatsappLink } from "@/lib/site";
 
 export default function Error({
   error,
@@ -15,19 +16,23 @@ export default function Error({
   }, [error]);
 
   return (
-    <section className="min-h-[70vh] flex items-center justify-center py-12">
-      <div className="container mx-auto text-center flex flex-col items-center gap-6">
-        <h1 className="h2">
-          Something went wrong<span className="text-accent">.</span>
-        </h1>
-        <p className="max-w-[500px] text-white/60">
-          An unexpected error occurred while loading this page. Try again — if it keeps
-          happening, please let me know.
-        </p>
-        <Button size="md" onClick={reset} className="mt-2">
+    <main className="container flex min-h-[70svh] flex-col justify-center py-[var(--space-3xl)]">
+      <h1 className="max-w-[16ch] font-display text-display leading-[1.02] text-ink">Something went wrong.</h1>
+      <p className="mt-[var(--space-md)] max-w-[36rem] text-lead text-ink-2">
+        This page failed to load. Try again, and if it keeps happening,{" "}
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link text-ink">
+          tell me on WhatsApp
+        </a>
+        .
+      </p>
+      <div className="mt-[var(--space-xl)] flex flex-col gap-[var(--space-md)] sm:flex-row">
+        <button type="button" onClick={reset} className="btn btn--primary">
           Try again
-        </Button>
+        </button>
+        <Link href="/" className="btn btn--ghost">
+          Back to home
+        </Link>
       </div>
-    </section>
+    </main>
   );
 }

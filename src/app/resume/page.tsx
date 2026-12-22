@@ -1,18 +1,20 @@
 "use client";
 
-import { FaJs, FaReact, FaNodeJs, FaGitAlt } from 'react-icons/fa';
-import { SiTailwindcss, SiNextdotjs, SiExpress, SiMongodb, SiRedux, SiRedis, SiMui, SiJsonwebtokens } from 'react-icons/si'
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FaJs, FaReact, FaNodeJs, FaGitAlt } from "react-icons/fa";
+import { FiDownload } from "react-icons/fi";
+import { SiTailwindcss, SiNextdotjs, SiExpress, SiMongodb, SiRedux, SiRedis, SiMui, SiJsonwebtokens } from "react-icons/si";
 
-import { Tabs, TabsContent, TabsTrigger, TabsList } from '@/components/ui/tabs';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { motion } from 'framer-motion';
-import { siteConfig, yearsOfExperience } from '@/lib/site';
+import { Tabs, TabsContent, TabsTrigger, TabsList } from "@/components/ui/tabs";
+import RiseHeading from "@/components/motion/RiseHeading";
+import { gsap, ScrollTrigger, SCROLL_OK, useGSAP } from "@/components/motion/gsap";
+import { siteConfig, yearsOfExperience } from "@/lib/site";
 
 // about data
 const about = {
   title: "About me",
   description :
-    "Full Stack MERN Developer building scalable web applications end to end — REST APIs, MongoDB aggregation pipelines and performance-tuned React frontends. I care about response times, clean architecture and interfaces that stay fast as they grow.",
+    "Full Stack MERN Developer building scalable web applications end to end: REST APIs, MongoDB aggregation pipelines and performance-tuned React frontends. I care about response times, clean architecture and interfaces that stay fast as they grow.",
   info : [
     {
       fieldName : "Name",
@@ -57,7 +59,7 @@ type ExperienceItem = {
 
 const experience: { title: string; description: string; items: ExperienceItem[] } = {
   title : "My Experience",
-  description : `Full Stack Developer with ${yearsOfExperience()}+ years of hands-on experience building scalable web applications — from REST API design and MongoDB optimisation through to performance-tuned React frontends.`,
+  description : `Full Stack Developer with ${yearsOfExperience()}+ years of hands-on experience building scalable web applications, from REST API design and MongoDB optimisation through to performance-tuned React frontends.`,
   items : [
     {
       company : "Freelance",
@@ -77,7 +79,7 @@ const experience: { title: string; description: string; items: ExperienceItem[] 
       position : "Senior Software Engineer",
       duration : "Apr 2026 - Present",
       points : [
-        "Own the full product suite end to end — a multi-branch travel ERP, a sales CRM, an internal communications platform and the public booking website.",
+        "Own the full product suite end to end: a multi-branch travel ERP, a sales CRM, an internal communications platform and the public booking website.",
         "Architected a shared-database integration where the CRM acts as source of truth for commercial documents and pushes bookings and payments into the ERP as accounting vouchers.",
         "Work across Node.js/Express, MongoDB, React, Next.js and React Native, with deployments on AWS EC2 behind nginx and pm2.",
       ],
@@ -90,7 +92,7 @@ const experience: { title: string; description: string; items: ExperienceItem[] 
             "Implemented seven voucher types with bill-wise settlement, on-account allocation and a three-level check → verify → approve authorisation chain.",
             "Automated inter-branch transactions with stateless mirror matching and three-way reconciliation across paired branch ledgers.",
             "Delivered statutory handling for GST, TDS and TCS, including automatic tax posting and jurisdiction-aware rate selection.",
-            "Built the financial reporting suite — Day Book, Trial Balance, Cash Book, P&L, Balance Sheet, notes to financial statements and AR/AP ageing.",
+            "Built the financial reporting suite: Day Book, Trial Balance, Cash Book, P&L, Balance Sheet, notes to financial statements and AR/AP ageing.",
             "Designed bank reconciliation supporting many-to-many statement-to-ledger matching, with a verify → freeze → certify → lock approval ladder.",
             "Added IATA BSP statement import via PDF parsing, plus a fifteen-day bill-level cash-flow plan built on the BSP settlement calendar.",
             "Implemented an FX model with USD mirror ledgers and realised gain/loss recognition in the book currency.",
@@ -111,7 +113,7 @@ const experience: { title: string; description: string; items: ExperienceItem[] 
           name : "Smart Connect",
           summary : "Internal communications and workforce app for iOS, Android and web.",
           details : [
-            "Built a chat suite at parity with mainstream messengers — direct messages, groups, departments, mentions, forwarding, attachments and deep message search.",
+            "Built a chat suite at parity with mainstream messengers: direct messages, groups, departments, mentions, forwarding, attachments and deep message search.",
             "Implemented local-first message storage so history stays instantly available offline and syncs on reconnect.",
             "Delivered geofenced attendance with radius and Wi-Fi verification, plus automatic branch-local end-of-day checkout.",
             "Shipped an iOS home-screen widget with WidgetKit and server-driven push notification badge counts.",
@@ -122,7 +124,7 @@ const experience: { title: string; description: string; items: ExperienceItem[] 
           name : "Travkings Booking Engine",
           summary : "Public-facing website and B2C flight booking platform.",
           details : [
-            "Integrated a GDS supplier API end to end — availability search, fare rules, booking, PNR polling and ticket issuance.",
+            "Integrated a GDS supplier API end to end: availability search, fare rules, booking, PNR polling and ticket issuance.",
             "Built the internal-to-supplier payload mapper that translates the platform booking model into the provider contract.",
             "Deployed on a dedicated EC2 instance behind nginx with pm2 process management and CI-driven releases.",
           ],
@@ -167,7 +169,7 @@ const experience: { title: string; description: string; items: ExperienceItem[] 
 // education data
 const education = {
   title : "My Education",
-  description : "Graduated with a B.Sc in Information Technology from the University of Mumbai, where I built a foundation in data structures, systems and software architecture — and taught myself full-stack development alongside it.",
+  description : "Graduated with a B.Sc in Information Technology from the University of Mumbai, where I built a foundation in data structures, systems and software architecture, and taught myself full-stack development alongside it.",
   items : [
     {
       institution : "University of Mumbai",
@@ -204,167 +206,255 @@ const skills = {
   ]
 };
 
-export default function Resume() {
-    return (
-      <motion.div
-        initial={{opacity: 0}}
-        animate={{
-          opacity : 1,
-          transition : {delay: 0.1, duration: 0.4, ease: "easeIn"}
-        }}
-        className='min-h-[80vh] flex items-center justify-center py-12 xl:py-0'
-      >
-        <div className="container mx-auto">
-          <Tabs
-            defaultValue='experience'
-            className='flex flex-col xl:flex-row gap-[60px]'
-          >
-            <TabsList className='flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6'>
-              <TabsTrigger value='experience'>Experience</TabsTrigger>
-              <TabsTrigger value='education'>Education</TabsTrigger>
-              <TabsTrigger value='skills'>Skills</TabsTrigger>
-              <TabsTrigger value='about'>About me</TabsTrigger>
-            </TabsList>
-            {/* content */}
-            <div className='min-h-[70vh] w-full'>
-              <TabsContent value='experience' forceMount className='w-full data-[state=inactive]:hidden'>
-                <div className='flex flex-col gap-[30px] text-center xl:text-left'>
-                  <h3 className='text-4xl font-bold'>{experience.title}</h3>
-                  <p className='max-w-[600px] text-white/60 mx-auto xl:mx-0'>{experience.description}</p>
-                  <ScrollArea className='h-[560px] pr-4'>
-                    <ul className='grid grid-cols-1 xl:grid-cols-2 gap-[30px]'>
-                      {
-                        experience.items.map((item, index) => (
-                          <li key={index}
-                            className={`bg-[#232329] py-6 px-8 rounded-xl flex flex-col items-center lg:items-start gap-2 ${item.systems ? 'xl:col-span-2' : ''}`}
-                          >
-                            <span className='text-accent text-sm'>{item.duration}</span>
-                            <h3 className='text-xl leading-snug text-center lg:text-left'>{item.position}</h3>
-                            <div className='flex items-center gap-2'>
-                              <span className='w-[6px] h-[6px] rounded-full bg-accent shrink-0'></span>
-                              <p className='text-white/60'>{item.company}</p>
-                            </div>
-                            <ul className='mt-2 flex flex-col gap-2 text-left'>
-                              {item.points.map((point, i) => (
-                                <li key={i} className='flex gap-3 text-sm text-white/60 leading-relaxed'>
-                                  <span className='text-accent shrink-0'>&#8250;</span>
-                                  <span>{point}</span>
-                                </li>
-                              ))}
-                            </ul>
+const TABS = [
+  { value: "experience", label: "Experience" },
+  { value: "education", label: "Education" },
+  { value: "skills", label: "Skills" },
+  { value: "about", label: "About me" },
+] as const;
 
-                            {item.systems && (
-                              <div className='mt-5 w-full flex flex-col gap-5 text-left'>
-                                <p className='text-xs uppercase tracking-[2px] text-white/55'>
-                                  Systems built
-                                </p>
-                                <div className='grid grid-cols-1 lg:grid-cols-2 gap-5'>
-                                  {item.systems.map((system, i) => (
-                                    <div
-                                      key={i}
-                                      className='border-l-2 border-accent/40 pl-5 flex flex-col gap-2'
-                                    >
-                                      <h4 className='text-base text-accent'>{system.name}</h4>
-                                      <p className='text-sm text-white/70 leading-relaxed'>
-                                        {system.summary}
-                                      </p>
-                                      <ul className='flex flex-col gap-1.5'>
-                                        {system.details.map((detail, j) => (
-                                          <li
-                                            key={j}
-                                            className='flex gap-2.5 text-sm text-white/50 leading-relaxed'
-                                          >
-                                            <span className='text-accent/60 shrink-0'>&#8250;</span>
-                                            <span>{detail}</span>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </li>
-                        ))
-                      }
-                    </ul>
-                  </ScrollArea>
-                </div>
-              </TabsContent>
-              <TabsContent value='education' forceMount className='w-full data-[state=inactive]:hidden'>
-                <div className='flex flex-col gap-[30px] text-center xl:text-left'>
-                  <h3 className='text-4xl font-bold'>{education.title}</h3>
-                  <p className='max-w-[600px] text-white/60 mx-auto xl:mx-0'>{education.description}</p>
-                  <ScrollArea className='h-[460px] pr-2'>
-                    <ul className='grid grid-cols-1 xl:grid-cols-2 gap-[30px]'>
-                      {
-                        education.items.map((item, index) => (
-                          <li key={index}
-                            className='bg-[#232329] min-h-[183px] py-6 px-8 rounded-xl flex flex-col justify-center items-center lg:items-start gap-2'
-                          >
-                            <span className='text-accent'>{item.duration}</span>
-                            <h3 className='text-xl leading-snug text-center lg:text-left'>{item.degree}</h3>
-                            <h4>{item.marks}</h4>
-                            <div className='flex items-center gap-1'>
-                              <span className='w-[6px] h-[6px] rounded-full bg-accent'></span>
-                              <p className='text-white/60'>{item.institution}</p>
-                            </div>
-                          </li>
-                        ))
-                      }
-                    </ul>
-                  </ScrollArea>
-                </div>
-              </TabsContent>
-              <TabsContent value='skills' forceMount className='w-full h-full data-[state=inactive]:hidden'>
-                <div className='flex flex-col gap-[30px]'>
-                  <div className='flex flex-col gap-[30px] text-center xl:text-left'>
-                    <h3 className='text-4xl font-bold'>{skills.title}</h3>
-                    <p className='max-w-[600px] text-white/60 mx-auto xl:mx-0'>{skills.description}</p>
-                  </div>
-                  <ul className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:gap-[30px] gap-4'>
-                    {
-                      skills.items.map((skill, index) => (
-                        <li
-                          key={index}
-                          className='w-full h-[150px] bg-[#232329] rounded-xl flex flex-col items-center justify-center gap-3 group'
-                        >
-                          {/* The name is rendered, not hidden behind a tooltip —
-                              hover does not exist on touch, and a tooltip is
-                              invisible to crawlers and screen readers alike. */}
-                          <div className='text-5xl group-hover:text-accent transition-all duration-300'>
-                            {skill.icon}
-                          </div>
-                          <span className='text-xs text-white/60 text-center px-2 leading-tight'>
-                            {skill.name}
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/** The small accent dash used for list points across the site. */
+const Dash = () => <span aria-hidden="true" className="dash" />;
+
+/** A panel's own head: its title and one paragraph. */
+/** The tab names the panel on screen; its heading stays for screen readers. */
+function PanelHead({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="mb-[var(--space-2xl)] max-w-[44rem]">
+      <h3 className="sr-only">{title}</h3>
+      <p className="text-ink-2">{description}</p>
+    </div>
+  );
+}
+
+/**
+ * Experience as a timeline: dates on the left, the role on the right, a rule
+ * between them with a tick at each role. With scroll motion allowed, a 1px
+ * ink guide draws down the rule as the list scrolls past.
+ */
+function ExperienceTimeline() {
+  const root = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(SCROLL_OK, () => {
+        const el = root.current;
+        if (!el) return;
+        gsap.fromTo(
+          '[data-anim="timeline"]',
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 70%", scrub: 0.4 },
+          },
+        );
+        // Opening a system row changes the list's length.
+        const refresh = () => ScrollTrigger.refresh();
+        el.addEventListener("toggle", refresh, true);
+        return () => el.removeEventListener("toggle", refresh, true);
+      });
+    },
+    { scope: root },
+  );
+
+  const rail = "left-[4px] lg:left-[calc(12rem+var(--space-2xl)/2)]";
+
+  return (
+    <div ref={root} data-timeline className="relative">
+      <span aria-hidden="true" className={`absolute inset-y-0 w-px bg-rule ${rail}`} />
+      <span aria-hidden="true" data-anim="timeline" className={`absolute inset-y-0 w-px origin-top bg-ink-2 ${rail}`} />
+      <ol>
+        {experience.items.map((item) => (
+          <li
+            key={item.company}
+            className="relative grid gap-y-[var(--space-2xs)] pb-[var(--space-2xl)] pl-[var(--space-xl)] last:pb-0 lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-baseline lg:gap-x-[var(--space-2xl)] lg:pl-0"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-[calc(var(--text-title)*0.62+1.6rem)] h-px w-[9px] bg-ink lg:left-[calc(12rem+var(--space-2xl)/2-4px)] lg:top-[calc(var(--text-title)*0.62)]"
+            />
+            <p className="label num">{item.duration}</p>
+            <div className="min-w-0">
+              <h4 className="font-display text-title leading-[1.25] text-ink">{item.position}</h4>
+              <p className="mt-[var(--space-2xs)] text-ink-2">{item.company}</p>
+              <ul className="mt-[var(--space-md)] flex max-w-[68ch] flex-col gap-[var(--space-xs)]">
+                {item.points.map((point) => (
+                  <li key={point} className="flex gap-[var(--space-sm)] leading-relaxed text-ink-2">
+                    <Dash />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              {item.systems ? (
+                <div className="mt-[var(--space-xl)]">
+                  <p className="label mb-[var(--space-xs)]">Systems built</p>
+                  <div className="set">
+                    {item.systems.map((system) => (
+                      <details key={system.name} className="group/sys">
+                        <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1rem] gap-x-[var(--space-md)] gap-y-[var(--space-2xs)] py-[var(--space-md)] [&::-webkit-details-marker]:hidden">
+                          <span className="font-medium text-ink underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-short group-hover/sys:decoration-accent">
+                            {system.name}
                           </span>
-                        </li>
-                      ))
-                    }
-                  </ul>
+                          <span aria-hidden="true" className="relative row-span-2 mt-[0.35em] h-3 w-3">
+                            <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-ink" />
+                            <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-ink transition-transform duration-short ease-out group-open/sys:scale-y-0" />
+                          </span>
+                          <span className="text-sm text-ink-2">{system.summary}</span>
+                        </summary>
+                        <ul className="pb-[var(--space-md)] lg:columns-2 lg:gap-x-[var(--space-2xl)]">
+                          {system.details.map((detail) => (
+                            <li key={detail} className="flex gap-[var(--space-sm)] break-inside-avoid pb-[var(--space-xs)] text-sm leading-relaxed text-ink-2">
+                              <Dash />
+                              <span>{detail}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ))}
+                  </div>
                 </div>
-              </TabsContent>
-              <TabsContent value='about' forceMount className='w-full text-center xl:text-left data-[state=inactive]:hidden'>
-                <div className='flex flex-col gap-[30px]'>
-                  <h3 className='text-4xl font-bold'>{about.title}</h3>
-                  <p className='max-w-[600px] mx-auto xl:mx-0 text-white/60'>{about.description}</p>
-                  <ul className='grid grid-cols-1 xl:grid-cols-2 gap-y-6 max-w-[620px] xl:[750px] xl:gap-x-16 mx-auto xl:mx-0'>
-                    {
-                      about.info.map((item, index) => (
-                        <li key={index}
-                          className='flex items-center justify-center xl:justify-start gap-4'
-                        >
-                          <span className='text-white/60'>{item.fieldName}</span>
-                          <span className='text-[1rem]'>{item.fieldValue}</span>
-                        </li>
-                      ))
-                    }
-                  </ul>
-                </div>
-              </TabsContent>
+              ) : null}
             </div>
-          </Tabs>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export default function Resume() {
+  const [tab, setTab] = useState<string>("experience");
+  const list = useRef<HTMLDivElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
+  const panels = useRef<HTMLDivElement>(null);
+
+  // The tab bar sticks to the top while reading. A choice made from deep in
+  // a long panel starts the new panel at its top, just under the bar.
+  const choose = (value: string) => {
+    setTab(value);
+    const bar = list.current;
+    const start = panels.current;
+    if (!bar || !start || start.getBoundingClientRect().top >= bar.getBoundingClientRect().bottom) return;
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: window.scrollY + start.getBoundingClientRect().top - bar.offsetHeight });
+    });
+  };
+
+  // The tab marker slides under the chosen tab (transform only). Until it has
+  // measured once, the tab's own underline shows (and stays, without JS).
+  useIsoLayoutEffect(() => {
+    const l = list.current;
+    const m = marker.current;
+    if (!l || !m) return;
+    const place = () => {
+      const active = l.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
+      if (!active) return;
+      m.style.transform = `translateX(${active.offsetLeft}px) scaleX(${active.offsetWidth / 100})`;
+      l.setAttribute("data-tabs-measured", "");
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(l);
+    document.fonts?.ready.then(place);
+    return () => ro.disconnect();
+  }, [tab]);
+
+  // Positions measured while the experience panel was hidden are stale.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [tab]);
+
+  return (
+    <main className="container pb-[var(--space-3xl)]">
+      <div className="pb-[var(--space-2xl)] pt-[var(--space-xl)]">
+        <RiseHeading as="h1" className="font-display text-display leading-[1.02] text-ink">
+          Resume
+        </RiseHeading>
+        <p className="mt-[var(--space-md)] max-w-[40rem] text-lead text-ink-2">{siteConfig.description}</p>
+        <a href={siteConfig.cv} download className="btn btn--primary mt-[var(--space-lg)]">
+          Download CV
+          <FiDownload aria-hidden="true" />
+        </a>
+      </div>
+
+      <Tabs value={tab} onValueChange={choose}>
+        <TabsList
+          ref={list}
+          className="resume-tabs sticky top-0 z-[var(--z-raised)] flex w-full gap-[var(--space-lg)] bg-paper sm:gap-[var(--space-xl)]"
+        >
+          {TABS.map((t) => (
+            <TabsTrigger key={t.value} value={t.value} className="text-sm sm:text-base">
+              {t.label}
+            </TabsTrigger>
+          ))}
+          <span
+            ref={marker}
+            aria-hidden="true"
+            data-tab-indicator
+            className="pointer-events-none absolute -bottom-px left-0 h-[2px] w-[100px] origin-left bg-ink opacity-0 transition-transform duration-short ease-out [[data-tabs-measured]_&]:opacity-100"
+          />
+        </TabsList>
+
+        <div ref={panels} className="pt-[var(--space-2xl)]">
+          <TabsContent value="experience" forceMount className="resume-panel data-[state=inactive]:hidden">
+            <PanelHead title={experience.title} description={experience.description} />
+            <ExperienceTimeline />
+          </TabsContent>
+
+          <TabsContent value="education" forceMount className="resume-panel data-[state=inactive]:hidden">
+            <PanelHead title={education.title} description={education.description} />
+            <ol className="set">
+              {education.items.map((item) => (
+                <li
+                  key={item.institution}
+                  className="grid gap-y-[var(--space-2xs)] py-[var(--space-lg)] lg:grid-cols-[12rem_minmax(0,1fr)_auto] lg:items-baseline lg:gap-x-[var(--space-2xl)]"
+                >
+                  <p className="label num">{item.duration}</p>
+                  <div>
+                    <h4 className="font-display text-title leading-[1.25] text-ink">{item.degree}</h4>
+                    <p className="mt-[var(--space-2xs)] text-ink-2">{item.institution}</p>
+                  </div>
+                  <p className="num font-display text-title text-ink">{item.marks}</p>
+                </li>
+              ))}
+            </ol>
+          </TabsContent>
+
+          <TabsContent value="skills" forceMount className="resume-panel data-[state=inactive]:hidden">
+            <PanelHead title={skills.title} description={skills.description} />
+            <ul className="grid border-t border-ink sm:grid-cols-2 sm:gap-x-[var(--space-xl)] lg:grid-cols-3 lg:gap-x-[var(--space-2xl)]">
+              {skills.items.map((skill) => (
+                <li key={skill.name} className="flex items-center gap-[var(--space-md)] border-b border-rule py-[var(--space-md)]">
+                  <span aria-hidden="true" className="text-2xl text-ink-2">
+                    {skill.icon}
+                  </span>
+                  <span className="text-ink">{skill.name}</span>
+                </li>
+              ))}
+            </ul>
+          </TabsContent>
+
+          <TabsContent value="about" forceMount className="resume-panel data-[state=inactive]:hidden">
+            <PanelHead title={about.title} description={about.description} />
+            <dl className="grid border-t border-ink sm:grid-cols-2 sm:gap-x-[var(--space-2xl)]">
+              {about.info.map((item) => (
+                <div
+                  key={item.fieldName}
+                  className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-[var(--space-md)] border-b border-rule py-[var(--space-md)]"
+                >
+                  <dt className="label">{item.fieldName}</dt>
+                  <dd className="text-ink">{item.fieldValue}</dd>
+                </div>
+              ))}
+            </dl>
+          </TabsContent>
         </div>
-      </motion.div>
-    );
-  }
+      </Tabs>
+    </main>
+  );
+}

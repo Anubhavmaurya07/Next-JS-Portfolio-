@@ -1,21 +1,24 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { fieldClasses } from "./input"
 
 export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** Classes for the crop-marked wrapper (a textarea cannot draw its own marks). */
+  wrapperClassName?: string
+}
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, wrapperClassName, ...props }, ref) => {
     return (
-      <textarea
-        className={cn(
-          "flex min-h-[80px] w-full rounded-md border border-white/10 bg-primary px-4 py-5 text-base placeholder:text-white/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50",
-          className
-        )}
-        ref={ref}
-        {...props}
-      />
+      <span className={cn("crop crop--focus block", wrapperClassName)}>
+        <textarea
+          className={cn("flex min-h-[160px] py-3", fieldClasses, className)}
+          ref={ref}
+          {...props}
+        />
+      </span>
     )
   }
 )

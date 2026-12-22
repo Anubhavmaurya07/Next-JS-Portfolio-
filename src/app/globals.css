@@ -1,36 +1,256 @@
+/* Hallmark · shape: kept · genre: editorial · theme: Studio (deal 3/3, seed freelance-full-stack-developer-mumbai-cf2d·8f5c83b3·2026-12-17·r0) · redesign: full
+ * hero: Stage (/freelance), Ledge (/) · nav: wordmark, five links, Taking projects tag, Hire me · footer: ink rule, contact set, location and timezone · imagery: the work, true colour · signature: true redlines on the work
+ * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: _, filled at the Task 15 sweep */
+/* Hallmark · hero-review: fix · 5 findings · 5 resolved (/freelance, subagent, 2026-12-17) */
+/* Hallmark · waive 81 · six empty frames, each labelled "Screenshot coming", sit inside closed client-work rows · Anubhav is sending the client screenshots later; each slot takes his real capture when it arrives, and no stand-in image pretends to be one */
+/* Hallmark · dropped /services, /projects#client-work, something else, something%20else · /services redirects to /freelance (its #packages and #hire too) and the nav says Freelance; Home's client-work link goes to /freelance#work, and /projects#client-work still lands on a pointer to it; "Get a free quote" opens the plain form so the visitor picks the service, as the spec says */
+/* Hallmark · dropped sample.slug, service.service, project.github, project.live, work.live, setactive(index), thewearableart.in/, i%27d%20like, i%27m%20interested, type=text][name=phone · not dropped, renamed: the same links and handler under new names (s.slug, s.service and pkg.service, p.github, p.live, w.live, choose(i), which sets the case and runs the Flip); every WhatsApp ready message is word for word the same, the record spelled the apostrophe %27; the store address is the same without its slash; the phone field is type=tel now, so phones open the number pad */
+/* Hallmark · reworded "hello i'm anubhav maurya" to "Anubhav Maurya", "what i can build for you." to "What I build", "packages." to "Prices", "hire me for freelance work." to "Tell me about your project", "client work." to "Client work", "sample websites." to "Sample websites", "whatsapp (fastest reply)" to "WhatsApp" · 13 makes the name the headline; the copy pass drops the full stops on section heads */
+/* Hallmark · dropped anubhav., what i can help with, rates, off route, sfr management solutions, video-led website for a consulting firm, the wearable art, daylybody, bawa fitness, meta ad creatives for my web studio, kinara dental, café shirin, masala ghar, kbiz-360 erp, sales crm, smart connect, travkings booking engine, 9.6 cgpa, 88% · kept as content, no longer headings on that page: the wordmark is a link; What I can help with folds into What I build; the rates are in Prices, under International; the client jobs and samples moved to /freelance, with pointers on /projects; the resume systems are rows of its timeline; the marks sit on the Education rows */
+/* Hallmark · dropped /samples/ · the three sample sites (/samples/kinara-dental, /samples/cafe-shirin, /samples/masala-ghar) moved from /projects to /freelance#samples, and /projects points there with "Open the samples" */
+/* Hallmark · dropped 0+, $30, 300+ · figures kept: "0+" was the old counter's first frame (now 3+); "$30 / hour" sits in Prices under International; "300+ products" is in The Wearable Art's client-work row */
+/* Hallmark · not recorded on purpose: the contact headings "phone", "email", "location" are now the terms of the contact list; recording words that short would also hide a lost phone or email field from this check */
+@import "./tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Hallmark base.css, inside @layer base so it sits on top of Tailwind's
+   Preflight (which is unlayered in Tailwind 3). */
 @layer base {
-  body {
-    @apply font-primary bg-primary text-white leading-loose;
-  }
-  .h1 {
-    @apply text-[48px] xl:text-[70px] leading-[1.1] font-semibold;
-  }
-  .h2 {
-    @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold;
-  }
-  .h3 {
-    @apply text-[20px] xl:text-[24px] leading-[1.1] font-semibold;
-  }
-  .text-outline {
-    -webkit-text-stroke: 1px #fff;
-  }
-  .text-outline-hover {
-    -webkit-text-stroke: 1px #00ff99;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+  body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+  ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+  h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+  .lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+  p { margin: 0; text-wrap: pretty; }
+  p:not([class]) { max-width: 65ch; }
+  img, video { max-width: 100%; height: auto; display: block; }
+  svg { display: block; }
+  [hidden] { display: none !important; }
+  button, input, select, textarea { font: inherit; }
+  .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+  .num, .figure, td.num { font-variant-numeric: tabular-nums; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+  [data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  [data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+  @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+  @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+  @media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+  h1, h2, h3 { color: var(--color-ink); font-optical-sizing: auto; }
+  body { color: var(--color-ink-2); }
+  .link { text-decoration: underline; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-short) var(--ease-out); }
+  .link:hover { text-decoration-color: var(--color-accent); }
 }
-/* Respect the OS "reduce motion" setting — the stair/fade intro is decorative,
-   so collapse it to a near-instant state rather than animating. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+
+@layer components {
+  /* The proof ground: a 24px ink dot grid under a speck grain, faded out at
+     the bottom. Only on the hero, nav and footer. */
+  .proof { position: relative; isolation: isolate; }
+  .proof::before, .proof::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 55%, transparent);
+    mask-image: linear-gradient(to bottom, var(--color-ink) 55%, transparent);
   }
+  .proof::before { background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px); background-size: 24px 24px; }
+  .proof::after { background-image: var(--grain); background-size: 200px 200px; opacity: var(--texture-opacity); }
+  /* A hero that continues the header's proof: the header's ground no longer
+     fades, so the dot grid runs on unbroken (the header is 96px, four rows). */
+  body:has(.proof--joined) header.proof::before, body:has(.proof--joined) header.proof::after {
+    -webkit-mask-image: none; mask-image: none;
+  }
+  /* A proof in the middle of a page (the /freelance ask): the ground fades
+     in at the top as well as out at the bottom, so it has no hard seam. */
+  .proof--mid::before, .proof--mid::after {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 28%, var(--color-ink) 62%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 28%, var(--color-ink) 62%, transparent);
+  }
+  .proof--up::before, .proof--up::after {
+    -webkit-mask-image: linear-gradient(to top, var(--color-ink) 55%, transparent);
+    mask-image: linear-gradient(to top, var(--color-ink) 55%, transparent);
+  }
+
+  /* Crop marks: eight 1px ticks set off the four corners by a small gap. */
+  .crop { position: relative; --l: 8px; --o: 12px; }
+  .crop::before {
+    content: ""; position: absolute; inset: calc(-1 * var(--o)); pointer-events: none;
+    background:
+      var(--mark) 0 var(--o) / var(--l) 1px no-repeat,
+      var(--mark) var(--o) 0 / 1px var(--l) no-repeat,
+      var(--mark) 100% var(--o) / var(--l) 1px no-repeat,
+      var(--mark) calc(100% - var(--o)) 0 / 1px var(--l) no-repeat,
+      var(--mark) 0 calc(100% - var(--o)) / var(--l) 1px no-repeat,
+      var(--mark) var(--o) 100% / 1px var(--l) no-repeat,
+      var(--mark) 100% calc(100% - var(--o)) / var(--l) 1px no-repeat,
+      var(--mark) calc(100% - var(--o)) 100% / 1px var(--l) no-repeat;
+    transform: scale(var(--crop-s, 1)); opacity: var(--crop-o, 1);
+  }
+  .crop--sheet { --l: 14px; --o: 18px; }
+  .crop--focus::before { opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+  .crop--focus:focus-within::before { opacity: 1; }
+
+  /* A set: 1px ink rule opens it, rule-colour hairlines between rows. */
+  .set { border-top: var(--rule-hair) solid var(--color-ink); }
+  .set > * { border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+  /* Sample proofs (/freelance): a stack on phones, three across on wider
+     screens without scroll motion, and a sideways track the page scrolls
+     through when motion is allowed (SampleProofs pins the panel). The track
+     layout holds from first paint under html.js and falls back to three
+     across if GSAP never arrives (js-ready without gsap-ready). */
+  .samples-track { display: grid; gap: var(--space-2xl); }
+  @media (min-width: 768px) {
+    .samples-track { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+  }
+  /* Same query as SCROLL_OK (motion/gsap.ts). A short window (a phone held
+     sideways) keeps the three-across grid: there is no room to pin. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 600px) {
+    html.js:not(.js-ready) .samples-panel, html.gsap-ready .samples-panel {
+      display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: var(--space-lg);
+    }
+    html.js:not(.js-ready) .samples-head, html.gsap-ready .samples-head { margin-bottom: var(--space-xl); }
+    html.js:not(.js-ready) .samples-track, html.gsap-ready .samples-track { display: flex; width: max-content; gap: var(--space-2xl); }
+    html.js:not(.js-ready) .samples-track > *, html.gsap-ready .samples-track > * {
+      flex: none; width: min(50vw, max(calc((100svh - 27rem) * 1.6), 18rem), 820px);
+    }
+  }
+
+  /* Prices (/freelance). Both panels are in the HTML. Without JS they stack,
+     each under its own heading, and the switch is hidden. With JS one shows
+     at a time: from 960px the two share one grid cell, so the box keeps the
+     taller panel's height and the switch never moves the page; on narrower
+     screens only the chosen panel takes space, below the switch, so nothing
+     above it moves either. Stacks again if the app never starts. */
+  .price-panels { display: grid; gap: var(--space-3xl); overflow-anchor: none; }
+  html:not(.js) .price-switch, html.js-ready:not(.gsap-ready) .price-switch { display: none; }
+  :is(html.js:not(.js-ready), html.gsap-ready) .price-panels { gap: 0; }
+  :is(html.js:not(.js-ready), html.gsap-ready) .price-panel[data-active="false"] { display: none; }
+  :is(html.js:not(.js-ready), html.gsap-ready) .price-panel__head {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  @media (min-width: 960px) {
+    :is(html.js:not(.js-ready), html.gsap-ready) .price-panel { grid-area: 1 / 1; }
+    :is(html.js:not(.js-ready), html.gsap-ready) .price-panel[data-active="false"] { display: block; visibility: hidden; }
+  }
+
+  /* How it works (/freelance): stage numbers are a CSS counter set in Hedvig,
+     so each step's own text starts with its title. */
+  .steps { counter-reset: step; }
+  .steps > li { counter-increment: step; }
+  .steps > li::before {
+    content: counter(step); display: block; margin-bottom: var(--space-md);
+    font-family: var(--font-display); font-size: var(--text-section); line-height: 1; color: var(--color-ink);
+  }
+
+  /* Resume tabs. Once the sliding marker has measured the active tab it takes
+     over from the tab's own underline, which stays without JS. Without JS the
+     tab bar goes and every panel shows, one after another. */
+  [data-tabs-measured] > [role="tab"][data-state="active"] { border-bottom-color: transparent; }
+  html:not(.js) .resume-tabs, html.js-ready:not(.gsap-ready) .resume-tabs { display: none; }
+  :is(html:not(.js), html.js-ready:not(.gsap-ready)) .resume-panel[data-state="inactive"] { display: block; margin-top: var(--space-3xl); }
+
+  /* Work case studies. Without JS the index goes and all five cases stack.
+     The same holds when the scripts never arrive (js-ready without
+     gsap-ready): the buttons would do nothing. */
+  :is(html:not(.js), html.js-ready:not(.gsap-ready)) .case-grid { display: block; }
+  :is(html:not(.js), html.js-ready:not(.gsap-ready)) .case-index { display: none; }
+  :is(html:not(.js), html.js-ready:not(.gsap-ready)) .case-panel[data-state="inactive"] { display: block; margin-top: var(--space-3xl); }
+
+  /* The list point used across the site. 2px, so it keeps a solid row of
+     orange when its list sits on a half pixel (mid-reveal, under a pin). */
+  .dash { flex: none; width: 0.75rem; height: 2px; margin-top: calc(0.75em - 1px); background: var(--color-accent); }
+
+  /* Printed controls, 48px. */
+  .btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+    min-height: 48px; padding: 0 var(--space-lg); white-space: nowrap;
+    border: var(--rule-hair) solid var(--color-ink); border-radius: 2px; background: transparent;
+    font-family: var(--font-body); font-size: var(--text-md); font-weight: 500; line-height: 1; color: var(--color-ink);
+    text-decoration: none; cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    --l: 5px; --o: 7px;
+  }
+  .btn::after { content: ""; position: absolute; inset: 2px; border: var(--rule-hair) solid var(--color-mark); border-radius: 1px; pointer-events: none; opacity: 0.35; }
+  .btn::before {
+    content: ""; position: absolute; inset: calc(-1 * var(--o)); pointer-events: none;
+    background:
+      var(--mark) 0 var(--o) / var(--l) 1px no-repeat,
+      var(--mark) var(--o) 0 / 1px var(--l) no-repeat,
+      var(--mark) 100% var(--o) / var(--l) 1px no-repeat,
+      var(--mark) calc(100% - var(--o)) 0 / 1px var(--l) no-repeat,
+      var(--mark) 0 calc(100% - var(--o)) / var(--l) 1px no-repeat,
+      var(--mark) var(--o) 100% / 1px var(--l) no-repeat,
+      var(--mark) 100% calc(100% - var(--o)) / var(--l) 1px no-repeat,
+      var(--mark) calc(100% - var(--o)) 100% / 1px var(--l) no-repeat;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .btn:hover::before { transform: scale(1.06, 1.18); }
+  .btn:hover { background-color: var(--color-paper-2); }
+  .btn:active { background-color: var(--color-paper-3); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+  .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+  .btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink)); }
+  .btn--primary:active { background: color-mix(in oklab, var(--color-accent) 80%, var(--color-ink)); }
+  .btn--ghost { border-color: transparent; }
+  .btn--ghost::after, .btn--ghost::before { content: none; }
+
+  /* Construction: 1px orange lines, never orange type. */
+  .guide { height: var(--rule-hair); background: var(--color-accent); }
+  .label { font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+  /* Redline: a dimension line with end ticks and the real size between. */
+  .redline { display: flex; align-items: center; gap: var(--space-xs); }
+  .redline__line { position: relative; flex: 1; height: var(--rule-hair); background: var(--color-accent); }
+  .redline__line:first-child::before, .redline__line:last-child::after { content: ""; position: absolute; top: -3px; width: var(--rule-hair); height: 7px; background: var(--color-accent); }
+  .redline__line:first-child::before { left: 0; }
+  .redline__line:last-child::after { right: 0; }
+}
+
+/* No-JS and slow-JS safety. Only hero entrance pieces ([data-anim="enter"])
+   start hidden, and only while JS is running and GSAP has not taken over.
+   If GSAP has not reported ready 2.5s after first paint, everything shows.
+   Scroll-driven pieces are never touched by CSS, so these rules cannot fight
+   a running ScrollTrigger. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.js-ready):not(.gsap-ready) [data-anim="enter"] { opacity: 0; }
+  /* Crop marks that close in on load: the picture shows, its marks wait. */
+  html.js:not(.js-ready):not(.gsap-ready) [data-anim="enter-marks"]::before { opacity: 0; }
+}
+html.js-ready:not(.gsap-ready) [data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+
+@layer components {
+  /* The floating WhatsApp disc. On a page with its own WhatsApp action it
+     waits, hidden, until that action leaves the screen (WhatsAppButton.tsx).
+     Only while JS runs: without it the disc is always there. */
+  .wa-float {
+    transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out),
+      transform var(--dur-short) var(--ease-out), visibility 0s linear 0s;
+  }
+  html.js:has([data-whatsapp-cta]) .wa-float:not([data-show="true"]),
+  html.js .wa-float[data-show="false"] {
+    opacity: 0; transform: translateY(8px); visibility: hidden; pointer-events: none;
+    transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out),
+      visibility 0s linear var(--dur-short);
+  }
+
+  /* Behind a sheet or dialog: ink at 40%. */
+  .scrim { background: color-mix(in oklab, var(--color-ink) 40%, transparent); }
+
+  /* Loading: an accent measure travelling along a rule. Reduced motion
+     shows the rule with the measure at rest. */
+  .loading-line { position: relative; display: block; width: 10rem; height: 2px; overflow: hidden; background: var(--color-rule); }
+  .loading-line::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 4rem; height: 100%; background: var(--color-accent);
+    animation: loading-line 1.1s var(--ease-in-out) infinite;
+  }
+  @keyframes loading-line { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+  @media (prefers-reduced-motion: reduce) { .loading-line::after { animation: none; transform: translateX(75%); } }
 }

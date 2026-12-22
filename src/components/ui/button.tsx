@@ -4,28 +4,26 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-semibold ring-offset-white transition-colors",
-  {
-    variants: {
-      variant: {
-        default: "bg-accent text-primary hover:bg-accent-hover",
-        primary: "bg-primary text-white",
-        outline: "border border-accent bg-transparent text-accent hover:bg-accent hover:text-primary",
-        disabled: "bg-accent/40 text-primary cursor-not-allowed"
-      },
-      size: {
-        default: "h-[44px] px-6",
-        md: "h-[48px] px-6",
-        lg: "h-[56px] px-8 text-sm uppercase tracking-[2px]",
-      },
+// Studio printed controls (globals.css .btn): 48px, 1px ink border with an
+// inset second rule and crop marks. The primary is the one orange fill.
+const buttonVariants = cva("", {
+  variants: {
+    variant: {
+      default: "btn btn--primary",
+      outline: "btn",
+      link: "link inline-flex items-center gap-2 font-medium text-ink",
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
+    size: {
+      default: "",
+      md: "",
+      lg: "",
     },
-  }
-)
+  },
+  defaultVariants: {
+    variant: "default",
+    size: "default",
+  },
+})
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,

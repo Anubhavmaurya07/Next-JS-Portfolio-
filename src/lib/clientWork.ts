@@ -2,6 +2,8 @@
 // newest first. Only what is confirmed goes here: leave a client unnamed until
 // they agree to be named, and add a link only once the work is live and the
 // client is happy for it to be shared.
+import type { Shot } from "./shot";
+
 export type ClientWork = {
   slug: string;
   kind: string;
@@ -12,12 +14,20 @@ export type ClientWork = {
   highlights: string[];
   stack: string[];
   live: string;
+  // A screenshot, once there is one to show (public/work/<slug>.webp).
+  image?: Shot;
 };
+
+// The status shown beside a piece of work: what the data says, else "Live"
+// when there is a public link, else nothing at all.
+export function statusLabel(w: ClientWork): string | null {
+  return w.status ?? (w.live ? "Live" : null);
+}
 
 export const clientWork: ClientWork[] = [
   {
     slug: "off-route",
-    kind: "Brand website · Dubai",
+    kind: "Brand website / Dubai",
     year: "Dec 2026",
     title: "Off Route",
     status: "In progress",
@@ -49,7 +59,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     slug: "consulting-firm-website",
-    kind: "Client website · Gulf",
+    kind: "Client website / Gulf",
     year: "Nov 2026",
     title: "Video-led website for a consulting firm",
     description:
@@ -77,6 +87,12 @@ export const clientWork: ClientWork[] = [
     ],
     stack: ["Shopify", "Prototyping"],
     live: "https://thewearableart.in",
+    image: {
+      src: "/work/the-wearable-art.webp",
+      alt: "The Wearable Art online store: the first screen, with category picks from Budget picks under ₹499 to hand chains, a row of jewellery photographs and the Shop bestsellers button.",
+      width: 1440,
+      height: 1080,
+    },
   },
   {
     slug: "daylybody",

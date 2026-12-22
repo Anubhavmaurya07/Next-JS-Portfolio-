@@ -1,54 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Toast from "@radix-ui/react-toast";
-import { motion, AnimatePresence } from "framer-motion";
 import { useMutation } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
+import { XCircle } from "lucide-react";
+
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CheckCircle2, XCircle } from "lucide-react";
 import {
   Select,
   SelectContent,
   SelectItem,
-  SelectLabel,
   SelectGroup,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import RiseHeading from "@/components/motion/RiseHeading";
+import { gsap, MOTION_OK } from "@/components/motion/gsap";
+import { cn } from "@/lib/utils";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { SERVICE_OPTIONS } from "@/lib/services";
 
 const info: {
-  icon: React.ReactNode;
   title: string;
   description: string;
   href?: string;
   external?: boolean;
 }[] = [
   {
-    icon: <FaWhatsapp />,
-    title: "WhatsApp (fastest reply)",
-    description: "Chat with me now",
+    title: "WhatsApp",
+    description: "Chat with me now (fastest reply)",
     href: whatsappLink(),
     external: true,
   },
   {
-    icon: <FaPhoneAlt />,
     title: "Phone",
     description: siteConfig.phone,
     href: `tel:+${siteConfig.whatsapp}`,
   },
   {
-    icon: <FaEnvelope />,
     title: "Email",
     description: siteConfig.email,
     href: `mailto:${siteConfig.email}`,
   },
   {
-    icon: <FaMapMarkerAlt />,
     title: "Location",
     // Deliberately city-level: a street address on a public page next to a
     // phone number and photo is an unnecessary personal-safety exposure.
@@ -65,6 +60,81 @@ export type FormData = {
   message: string;
   website?: string; // honeypot — must stay empty
 };
+
+/** A field's visible label, set as the site's small label. */
+function FieldLabel({
+  htmlFor,
+  id,
+  children,
+}: {
+  htmlFor: string;
+  id?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label
+      htmlFor={htmlFor}
+      id={id}
+      className="label mb-[var(--space-sm)] block"
+    >
+      {children}
+    </label>
+  );
+}
+
+/** The success check: a circle and tick whose stroke draws in (0.4s) when motion is allowed. */
+function DrawnCheck() {
+  const ref = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg || !window.matchMedia(MOTION_OK).matches) return;
+    const tween = gsap.fromTo(
+      svg.querySelectorAll("[data-stroke]"),
+      { strokeDashoffset: 1 },
+      {
+        strokeDashoffset: 0,
+        duration: 0.4,
+        stagger: 0.12,
+        ease: "power2.out",
+        delay: 0.1,
+      },
+    );
+    return () => {
+      tween.kill();
+    };
+  }, []);
+  return (
+    <svg
+      ref={ref}
+      data-anim="check"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-6 w-6 text-success"
+      fill="none"
+    >
+      <circle
+        data-stroke
+        cx="12"
+        cy="12"
+        r="10"
+        pathLength={1}
+        strokeDasharray="1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <path
+        data-stroke
+        d="M7.5 12.5l3 3 6-6.5"
+        pathLength={1}
+        strokeDasharray="1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function Contact() {
   const initialFormData: FormData = {
@@ -85,30 +155,51 @@ export default function Contact() {
   // Links from the services page arrive as /contact?service=..., so the
   // service the visitor was just reading about is already selected.
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("service");
-    if (requested && (SERVICE_OPTIONS as readonly string[]).includes(requested)) {
+    const requested = new URLSearchParams(window.location.search).get(
+      "service",
+    );
+    if (
+      requested &&
+      (SERVICE_OPTIONS as readonly string[]).includes(requested)
+    ) {
       setFormData((current) => ({ ...current, service: requested }));
     }
   }, []);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ): void => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Radix's hidden native <select> can report "" while its options are still
+  // registering, which used to wipe a service preselected from the URL. No
+  // option in the list is empty, so an empty value is never a real choice.
   const handleSelectChange = (value: string): void => {
-    setFormData({ ...formData, service: value });
+    if (!value) return;
+    setFormData((current) => ({ ...current, service: value }));
   };
 
-  // ✅ React Query Mutation
+  const failed = (reason?: string) => {
+    setToastData({
+      title: "Your message didn't send",
+      // The API's reasons end in a full stop of their own.
+      description: `${reason ? `${reason.replace(/[.\s]+$/, "")}. ` : ""}Please try again, or message me on WhatsApp.`,
+    });
+    setIsSuccess(false);
+    setOpen(true);
+  };
+
   const sendEmailMutation = useMutation({
     mutationFn: async (data: FormData) => {
+      // fetch only throws when the request never got through.
       const response = await fetch("/api/emails", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
+      }).catch(() => {
+        throw new Error("Check your internet connection");
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -119,8 +210,8 @@ export default function Contact() {
     onSuccess: (result) => {
       if (result.success) {
         setToastData({
-          title: "Email Sent Successfully!",
-          description: "You will be notified as soon as possible.",
+          title: "Message sent",
+          description: "Thank you. I'll get back to you as soon as I can.",
         });
         if (typeof window !== "undefined") {
           const audio = new Audio("/success_audio.mp3");
@@ -130,23 +221,14 @@ export default function Contact() {
         }
         setIsSuccess(true);
         setFormData(initialFormData);
+        setOpen(true);
       } else {
-        setToastData({
-          title: "Failed to send email",
-          description: result?.error || "Retry later, sorry for the inconvenience.",
-        });
-        setIsSuccess(false);
+        failed(result?.error);
       }
-      setOpen(true);
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       console.error("Error sending email:", error);
-      setToastData({
-        title: "Error in sending email",
-        description: error?.message || "Retry later, sorry for the inconvenience.",
-      });
-      setIsSuccess(false);
-      setOpen(true);
+      failed(error?.message);
     },
   });
 
@@ -157,8 +239,8 @@ export default function Contact() {
     // nothing — the browser will happily submit with no service chosen.
     if (!formData.service) {
       setToastData({
-        title: "Please select a service",
-        description: "Choose what you need help with before sending.",
+        title: "Please choose a service",
+        description: "Pick what you need help with, then send.",
       });
       setIsSuccess(false);
       setOpen(true);
@@ -170,95 +252,125 @@ export default function Contact() {
 
   return (
     <>
-      <motion.section
-        initial={{ opacity: 0 }}
-        animate={{
-          opacity: 1,
-          transition: { delay: 0.15, duration: 0.4, ease: "easeIn" },
-        }}
-        className="py-6"
-      >
-        <div className="container mx-auto">
-          <div className="flex flex-col xl:flex-row gap-[30px]">
-            {/* form */}
-            <motion.div
-              className="xl:w-[60%] order-2 xl:order-none"
-              initial={{ opacity: 0, x: -100 }}
-              animate={{
-                opacity: 1,
-                x: 0,
-                transition: { delay: 0.15, duration: 0.4, ease: "easeIn" },
-              }}
+      <main className="container pb-[var(--space-3xl)]">
+        <header className="pb-[var(--space-2xl)] pt-[var(--space-xl)]">
+          <RiseHeading
+            as="h1"
+            className="font-display text-display leading-[1.02] text-ink"
+          >
+            Let&apos;s work together
+          </RiseHeading>
+          <p className="mt-[var(--space-md)] max-w-[40rem] text-lead text-ink-2">
+            Tell me a little about your business and what you need. I&apos;ll
+            get back to you with ideas and a free quote, no technical knowledge
+            needed. Prefer to chat?{" "}
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link text-ink"
             >
-              <form
-                className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl"
-                onSubmit={handleSubmit}
-              >
-                <h3 className="text-4xl text-accent">Let&apos;s work together</h3>
-                <p className="text-white/60">
-                  Tell me a little about your business and what you need. I&apos;ll get back to you with ideas and a free quote — no technical knowledge needed. Prefer to chat? Message me on WhatsApp.
-                </p>
+              Message me on WhatsApp
+            </a>
+            .
+          </p>
+        </header>
 
-                {/* honeypot: hidden from humans, bots fill it in and get silently dropped */}
-                <input
-                  type="text"
-                  name="website"
-                  value={formData.website}
-                  onChange={handleChange}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="absolute left-[-9999px] w-px h-px opacity-0"
-                />
+        <div className="grid gap-y-[var(--space-2xl)] lg:grid-cols-[7fr_4fr] lg:gap-x-[var(--space-3xl)]">
+          <section aria-labelledby="form-title">
+            <h2
+              id="form-title"
+              className="font-display text-title leading-[1.2] text-ink"
+            >
+              Send me a message
+            </h2>
+            <form
+              className="mt-[var(--space-md)] grid gap-[var(--space-lg)] border-t border-ink pt-[var(--space-lg)]"
+              onSubmit={handleSubmit}
+            >
+              <p className="text-sm text-muted">Every field is needed.</p>
 
-                {/* input */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* honeypot: hidden from humans, bots fill it in and get silently dropped */}
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute left-[-9999px] h-px w-px opacity-0"
+              />
+
+              <div className="grid gap-[var(--space-lg)] md:grid-cols-2">
+                <div>
+                  <FieldLabel htmlFor="firstName">First name</FieldLabel>
                   <Input
+                    id="firstName"
                     type="text"
-                    placeholder="First Name"
                     name="firstName"
+                    autoComplete="given-name"
                     onChange={handleChange}
                     required
                     value={formData.firstName}
                   />
+                </div>
+                <div>
+                  <FieldLabel htmlFor="lastName">Last name</FieldLabel>
                   <Input
+                    id="lastName"
                     type="text"
-                    placeholder="Last Name"
                     name="lastName"
+                    autoComplete="family-name"
                     onChange={handleChange}
                     required
                     value={formData.lastName}
                   />
+                </div>
+                <div>
+                  <FieldLabel htmlFor="email">Email</FieldLabel>
                   <Input
+                    id="email"
                     type="email"
-                    placeholder="Email address"
                     name="email"
+                    autoComplete="email"
                     onChange={handleChange}
                     required
                     value={formData.email}
                   />
+                </div>
+                <div>
+                  <FieldLabel htmlFor="phone">Phone</FieldLabel>
                   <Input
-                    type="text"
-                    placeholder="Phone"
+                    id="phone"
+                    type="tel"
                     name="phone"
+                    autoComplete="tel"
                     onChange={handleChange}
                     required
                     value={formData.phone}
                   />
                 </div>
+              </div>
 
-                {/* select */}
+              <div>
+                <FieldLabel htmlFor="service" id="service-label">
+                  What do you need?
+                </FieldLabel>
                 <Select
                   onValueChange={handleSelectChange}
                   value={formData.service}
                   required
                 >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select a service" />
+                  <SelectTrigger
+                    id="service"
+                    aria-labelledby="service-label"
+                    className="w-full"
+                  >
+                    <SelectValue placeholder="Choose a service" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectLabel>What do you need?</SelectLabel>
                       {SERVICE_OPTIONS.map((option) => (
                         <SelectItem key={option} value={option}>
                           {option}
@@ -267,119 +379,106 @@ export default function Contact() {
                     </SelectGroup>
                   </SelectContent>
                 </Select>
+              </div>
 
-                {/* textarea */}
+              <div>
+                <label htmlFor="message" className="label block">
+                  About your project
+                </label>
+                <p
+                  id="message-hint"
+                  className="mb-[var(--space-sm)] mt-[var(--space-3xs)] text-sm text-muted"
+                >
+                  What does your business do, and what should the website or
+                  software do for you?
+                </p>
                 <Textarea
+                  id="message"
+                  aria-describedby="message-hint"
                   className="h-[200px]"
-                  placeholder="What does your business do, and what would you like the website or software to do for you?"
                   name="message"
                   onChange={handleChange}
                   required
                   value={formData.message}
                 />
+              </div>
 
-                {/* Button */}
-                <Button
-                  variant={sendEmailMutation.isPending ? "disabled" : "default"}
-                  size="md"
-                  className="max-w-60"
+              <div>
+                <button
                   type="submit"
+                  className="btn btn--primary w-full sm:w-auto"
                   disabled={sendEmailMutation.isPending}
                 >
-                  {sendEmailMutation.isPending
-                    ? "Sending..."
-                    : "Send Message"}
-                </Button>
-              </form>
-            </motion.div>
+                  {sendEmailMutation.isPending ? "Sending…" : "Send message"}
+                </button>
+              </div>
+            </form>
+          </section>
 
-            {/* Info */}
-            <motion.div
-              className="flex-1 flex items-center xl:justify-end order-1 xl:order-none mb-8 xl:mb-0"
-              initial={{ opacity: 0, x: 100 }}
-              animate={{
-                opacity: 1,
-                x: 0,
-                transition: { delay: 0.15, duration: 0.4, ease: "easeIn" },
-              }}
+          <aside aria-labelledby="reach-title">
+            <h2
+              id="reach-title"
+              className="font-display text-title leading-[1.2] text-ink"
             >
-              <ul className="flex flex-col gap-10">
-                {info.map((item, index) => (
-                  <li key={index} className="flex items-center gap-6">
-                    <div className="w-[52px] h-[52px] xl:w-[72px] xl:h-[72px] flex justify-center items-center bg-[#27272c] rounded-md text-accent">
-                      <div className="text-[26px]">{item.icon}</div>
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-white/60">{item.title}</h3>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-xl hover:text-accent transition-colors break-all"
-                          {...(item.external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                        >
-                          {item.description}
-                        </a>
-                      ) : (
-                        <p className="text-xl">{item.description}</p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
+              Other ways to reach me
+            </h2>
+            <dl data-contact-details className="set mt-[var(--space-md)]">
+              {info.map((item) => (
+                <div
+                  key={item.title}
+                  className="grid gap-y-[var(--space-3xs)] py-[var(--space-md)]"
+                >
+                  <dt className="label">{item.title}</dt>
+                  <dd className="text-ink">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="link break-words text-ink"
+                        {...(item.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {item.description}
+                      </a>
+                    ) : (
+                      item.description
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
-      </motion.section>
+      </main>
 
-      {/* Toast */}
-      <Toast.Provider swipeDirection="right" duration={2000} swipeThreshold={0}>
-        <AnimatePresence>
-          {open && (
-            <Toast.Root
-              open={open}
-              onOpenChange={setOpen}
-              forceMount
-              className="relative w-[350px] max-w-[90vw] outline-none"
-            >
-              <motion.div
-                key="toast"
-                initial={{ x: 500 }}
-                animate={{ x: 0 }}
-                exit={{ x: 500 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className={`flex items-start gap-3 p-4 rounded-xl shadow-2xl backdrop-blur-md border
-              ${isSuccess
-                    ? "bg-gradient-to-r from-emerald-500/20 to-green-400/10 border-emerald-500/30"
-                    : "bg-gradient-to-r from-rose-500/20 to-red-400/10 border-rose-500/30"
-                  }`}
-              >
-                <div className="flex-shrink-0 mt-1">
-                  {isSuccess ? (
-                    <CheckCircle2 className="text-emerald-400 w-6 h-6" />
-                  ) : (
-                    <XCircle className="text-rose-400 w-6 h-6" />
-                  )}
-                </div>
-
-                <div className="flex-1">
-                  <Toast.Title
-                    className={`font-semibold ${isSuccess ? "text-emerald-300" : "text-rose-300"
-                      }`}
-                  >
-                    {toastData.title}
-                  </Toast.Title>
-                  <Toast.Description className="text-gray-200 text-[0.725rem] mt-1 text-nowrap">
-                    {toastData.description}
-                  </Toast.Description>
-                </div>
-              </motion.div>
-            </Toast.Root>
+      <Toast.Provider swipeDirection="right" duration={5000}>
+        <Toast.Root
+          open={open}
+          onOpenChange={setOpen}
+          className={cn(
+            "flex items-start gap-[var(--space-sm)] rounded-card border bg-paper-hi p-[var(--space-md)] shadow-sheet outline-none",
+            "data-[state=open]:animate-in data-[state=open]:slide-in-from-right-full data-[state=open]:duration-200",
+            "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-right-full data-[state=closed]:duration-200",
+            isSuccess ? "border-success" : "border-error",
           )}
-        </AnimatePresence>
-
-        <Toast.Viewport className="fixed top-4 right-4 z-50 flex flex-col gap-3 w-[350px] max-w-[90vw]" />
+        >
+          <div className="mt-[var(--space-3xs)] flex-shrink-0">
+            {isSuccess ? (
+              <DrawnCheck />
+            ) : (
+              <XCircle aria-hidden="true" className="h-6 w-6 text-error" />
+            )}
+          </div>
+          <div className="flex-1">
+            <Toast.Title className="font-medium text-ink">
+              {toastData.title}
+            </Toast.Title>
+            <Toast.Description className="mt-[var(--space-3xs)] text-sm text-ink-2">
+              {toastData.description}
+            </Toast.Description>
+          </div>
+        </Toast.Root>
+        <Toast.Viewport className="fixed right-4 top-4 z-[var(--z-toast)] flex w-[22rem] max-w-[90vw] flex-col gap-3 outline-none" />
       </Toast.Provider>
     </>
   );

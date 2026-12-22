@@ -1,61 +1,59 @@
 "use client";
 
-import { useState } from 'react';
-import { Sheet, SheetTrigger, SheetContent } from '@/components/ui/sheet';
-import { usePathname } from 'next/navigation';
-import { CiMenuFries } from 'react-icons/ci';
-import { links } from './Nav';
-import Link from 'next/link';
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { CiMenuFries } from "react-icons/ci";
+import { Sheet, SheetTrigger, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import { links } from "./Nav";
 
 const MobileNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const pathName = usePathname();
 
-  const handleSheetToggle = () => {
-    setIsOpen(!isOpen);
-  };
-
-  const handleCloseSheet = () => {
-    setIsOpen(false);
-  };
-
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
-        <button 
-          className='flex justify-center items-center' 
+        <button
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-card text-ink transition-colors duration-short hover:bg-paper-2"
           aria-label="Open menu"
-          onClick={handleSheetToggle}
         >
-          <CiMenuFries className='text-3xl text-accent' />
+          <CiMenuFries className="text-2xl" aria-hidden="true" />
         </button>
       </SheetTrigger>
-      <SheetContent>
-        {/* logo */}
-        <div className='mt-32 mb-40 text-center text-2xl'>
-          <Link href={"/"}>
-            <h1 className='text-4xl font-semibold'>
-              Anubhav<span className='text-accent'>.</span>
-            </h1>
-          </Link>
-        </div>
-        {/* nav */}
-        <nav className='flex flex-col justify-center gap-8 items-center'>
-          {links.map((link, index) => (
-            <Link 
-              key={index} 
-              href={link.path} 
-              aria-current={link.path === pathName ? "page" : undefined}
-              className={`${link.path === pathName && 'text-accent border-b-2 border-accent'} text-xl capitalize hover:text-accent transition-all`}
-              onClick={handleCloseSheet}
-            >
-              {link.name}
-            </Link>
-          ))}
+      <SheetContent className="flex flex-col pt-20">
+        <SheetTitle className="label font-body text-sm">Menu</SheetTitle>
+        <nav aria-label="Main" className="set mt-4 flex flex-col">
+          {links.map((link) => {
+            const current = link.path === pathName;
+            return (
+              <Link
+                key={link.path}
+                href={link.path}
+                aria-current={current ? "page" : undefined}
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "flex min-h-[56px] items-center font-display text-title no-underline transition-colors duration-short",
+                  current ? "text-ink" : "text-ink-2 hover:text-ink",
+                )}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </nav>
+        <Link
+          href={pathName === "/freelance" ? "#hire" : "/freelance"}
+          onClick={() => setIsOpen(false)}
+          className="btn btn--primary mt-8 self-start"
+        >
+          Hire me
+        </Link>
       </SheetContent>
     </Sheet>
   );
-}
+};
 
 export default MobileNav;
