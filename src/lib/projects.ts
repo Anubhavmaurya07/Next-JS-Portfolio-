@@ -21,13 +21,13 @@ export const projects: Project[] = [
     year: "2026",
     title: "KBiz-360 ERP",
     description:
-      "A multi-branch, multi-currency double-entry accounting and operations platform for a travel business — the system of record for every ledger, voucher and statutory filing across five branches in three countries.",
+      "A multi-branch, multi-currency double-entry accounting and operations platform for a travel business: the system of record for every ledger, voucher and statutory filing across five branches in three countries.",
     highlights: [
       "Tally-compatible posting engine over a 28-group chart of accounts, with per-branch ledger codes and branch-local currencies",
       "Seven voucher types with bill-wise settlement and a three-level check → verify → approve authorisation chain",
       "Inter-branch transactions reconciled automatically through stateless mirror matching across paired branch ledgers",
       "Statutory handling for GST, TDS and TCS with automatic tax posting and jurisdiction-aware rate selection",
-      "Full reporting suite — Day Book, Trial Balance, P&L, Balance Sheet, notes to financial statements and AR/AP ageing",
+      "Full reporting suite: Day Book, Trial Balance, P&L, Balance Sheet, notes to financial statements and AR/AP ageing",
       "Bank reconciliation supporting many-to-many statement-to-ledger matching, behind a verify → freeze → certify → lock ladder",
       "IATA BSP statement import via PDF parsing, plus a fifteen-day bill-level cash-flow plan built on the settlement calendar",
     ],
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     year: "2026",
     title: "Smart Connect",
     description:
-      "An internal communications and workforce app for iOS, Android and the browser — chat, directory, email and attendance for staff spread across branches in different time zones.",
+      "An internal communications and workforce app for iOS, Android and the browser: chat, directory, email and attendance for staff spread across branches in different time zones.",
     highlights: [
       "Chat suite at parity with mainstream messengers: direct messages, groups, departments, mentions, forwarding, attachments and deep search",
       "Local-first message storage so history is instantly available offline and reconciles on reconnect",
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     year: "2026",
     title: "Travkings Booking Engine",
     description:
-      "The public-facing website and B2C flight booking platform — search through to ticket issuance against a live GDS supplier, with no human in the loop.",
+      "The public-facing website and B2C flight booking platform, from search through to ticket issuance against a live GDS supplier, with no human in the loop.",
     highlights: [
       "End-to-end GDS supplier integration: availability search, fare rules, booking, PNR polling and ticket issuance",
       "Payload mapper translating the internal booking model into the provider's contract, isolating the rest of the system from supplier quirks",
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     year: "2026",
     title: "Pixora",
     description:
-      "A social platform backend built to stay fast under load. Heavy write paths — likes, follows, notification fan-out — are pushed onto a Redis-backed queue so API responses never wait on work the caller doesn't need.",
+      "A social platform backend built to stay fast under load. Heavy write paths (likes, follows, notification fan-out) are pushed onto a Redis-backed queue so API responses never wait on work the caller doesn't need.",
     highlights: [
       "Async notification system on BullMQ and Redis, moving fan-out off the request path onto background workers",
       "Cursor-based feed pagination, keeping response times flat as the dataset grows",

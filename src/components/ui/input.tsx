@@ -3,20 +3,25 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 export interface InputProps
-  extends React.InputHTMLAttributes<HTMLInputElement> {}
+  extends React.InputHTMLAttributes<HTMLInputElement> {
+  /** Classes for the crop-marked wrapper (an input cannot draw its own marks). */
+  wrapperClassName?: string
+}
+
+export const fieldClasses =
+  "w-full rounded-card border border-muted bg-paper-hi px-4 text-base text-ink placeholder:text-muted outline-none transition-colors duration-short ease-out hover:border-ink-2 focus-visible:border-ink disabled:cursor-not-allowed disabled:opacity-50"
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, ...props }, ref) => {
+  ({ className, wrapperClassName, type, ...props }, ref) => {
     return (
-      <input
-        type={type}
-        className={cn(
-          "flex h-[48px] rounded-md border border-white/10 focus:border-accent font-light bg-primary px-4 py-5 text-base placeholder:text-white/60 outline-none",
-          className
-        )}
-        ref={ref}
-        {...props}
-      />
+      <span className={cn("crop crop--focus block", wrapperClassName)}>
+        <input
+          type={type}
+          className={cn("flex h-12", fieldClasses, className)}
+          ref={ref}
+          {...props}
+        />
+      </span>
     )
   }
 )

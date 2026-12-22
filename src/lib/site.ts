@@ -16,7 +16,7 @@ export const siteConfig = {
   name: "Anubhav Maurya",
   role: "Full Stack Developer",
   description:
-    "Full stack developer in Mumbai building websites, mobile apps and custom software — booking systems, CRMs and dashboards — for every kind of business.",
+    "Full stack developer in Mumbai building websites, mobile apps and custom software (booking systems, CRMs and dashboards) for every kind of business.",
   url: siteUrl.replace(/\/$/, ""),
   // Shown on the site.
   email: "amanubhav8521@gmail.com",
@@ -68,8 +68,12 @@ export const technologyCount = 12; // matches the skills grid on /resume
 // recruiter can see.
 export const CAREER_START = new Date(2023, 0, 1);
 
-export const yearsOfExperience = (from: Date = CAREER_START) => {
-  const now = new Date();
+// When this build was made (next.config.mjs). The server's HTML and the
+// browser read the same date, so a figure can't change between the two on an
+// anniversary; it moves on with the next deploy.
+const BUILT_AT = new Date(process.env.BUILD_TIME ?? Date.now());
+
+export const yearsOfExperience = (from: Date = CAREER_START, now: Date = BUILT_AT) => {
   let years = now.getFullYear() - from.getFullYear();
   const monthDelta = now.getMonth() - from.getMonth();
   if (monthDelta < 0 || (monthDelta === 0 && now.getDate() < from.getDate())) years -= 1;

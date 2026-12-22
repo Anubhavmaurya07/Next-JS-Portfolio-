@@ -19,42 +19,49 @@ export const contactHref = (service: ServiceOption) =>
 export const services: {
   num: string;
   title: string;
+  /** One line for the /freelance list; `description` is the full version. */
+  short: string;
   description: string;
   service: ServiceOption;
 }[] = [
   {
     num: "01",
     title: "Business Websites",
+    short: "A fast, mobile-friendly site or simple online store that turns visitors into calls, WhatsApp enquiries and orders.",
     description:
-      "A fast, mobile-friendly website — or a simple online store — that makes your business look trustworthy and turns visitors into calls, WhatsApp enquiries and orders. For any kind of business: shops, clinics, restaurants, salons, gyms, schools and offices — with Google Maps, an enquiry form and a WhatsApp button built in.",
+      "A fast, mobile-friendly website, or a simple online store, that makes your business look trustworthy and turns visitors into calls, WhatsApp enquiries and orders. For any kind of business: shops, clinics, restaurants, salons, gyms, schools and offices. Google Maps, an enquiry form and a WhatsApp button come built in.",
     service: "Business Website",
   },
   {
     num: "02",
     title: "Mobile Apps",
+    short: "Android and iPhone apps for your customers or your team: bookings, orders, loyalty points or staff attendance.",
     description:
-      "Android and iPhone apps for your customers or your team — bookings, orders, loyalty points, staff attendance or team chat. One codebase runs on both kinds of phone, so it costs less to build and maintain. I've built and published a staff app on the Play Store that's used across branches in three countries.",
+      "Android and iPhone apps for your customers or your team: bookings, orders, loyalty points, staff attendance or team chat. One codebase runs on both kinds of phone, so it costs less to build and maintain. I've built and published a staff app on the Play Store that's used across branches in three countries.",
     service: "Mobile App",
   },
   {
     num: "03",
     title: "Custom Business Software",
+    short: "Booking systems, CRMs, billing and admin dashboards built around how your business actually works.",
     description:
-      "Booking systems, CRMs, billing and admin dashboards built around how your business actually works — so your team stops juggling Excel sheets and WhatsApp groups. I've built the accounting system, sales CRM and booking engine a travel company runs on every day.",
+      "Booking systems, CRMs, billing and admin dashboards built around how your business actually works, so your team stops juggling Excel sheets and WhatsApp groups. I've built the accounting system, sales CRM and booking engine a travel company runs on every day.",
     service: "Custom Software (CRM, booking, dashboard)",
   },
   {
     num: "04",
     title: "Personal & Portfolio Websites",
+    short: "One link that shows who you are and what you've done, for doctors, lawyers, coaches, creators and job seekers.",
     description:
-      "One link that shows who you are and what you've done — for doctors, lawyers, coaches, creators and job seekers. Your work, reviews and contact details in a clean site you can share on WhatsApp, LinkedIn and Instagram. (You're looking at one.)",
+      "One link that shows who you are and what you've done, for doctors, lawyers, coaches, creators and job seekers. Your work, reviews and contact details in a clean site you can share on WhatsApp, LinkedIn and Instagram. (You're looking at one.)",
     service: "Personal / Portfolio Website",
   },
   {
     num: "05",
     title: "Website & App Care",
+    short: "Your website or app kept fast, secure and up to date on a simple monthly plan.",
     description:
-      "Your website or app kept fast, secure and up to date without you thinking about it — content and price changes, new pages, backups, hosting and domain renewals, and quick fixes, on a simple monthly plan.",
+      "Your website or app kept fast, secure and up to date without you thinking about it: content and price changes, new pages, backups, hosting and domain renewals, and quick fixes, on a simple monthly plan.",
     service: "Website Care & Updates",
   },
 ];
@@ -88,7 +95,7 @@ export const packages: {
     price: "From ₹24,999",
     popular: true,
     features: [
-      "Up to 5 pages — Home, About, Services, Gallery, Contact",
+      "Up to 5 pages: Home, About, Services, Gallery, Contact",
       "Everything in Starter",
       "Enquiry form that emails you instantly",
       "Photo gallery and customer reviews",

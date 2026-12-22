@@ -1,32 +1,30 @@
-import Link from "next/link";
-import { Button } from "./ui/button";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
+import HireLink from "./HireLink";
+import Availability from "./Availability";
+import Wordmark from "./Wordmark";
 
 const Header = () => {
   return (
-    <header className="py-8 xl:py-10 text-white">
-      <div className="container mx-auto flex justify-between items-center">
-        {/* Logo */}
-        <Link href={"/"}>
-          <h1 className="text-4xl font-semibold">Anubhav<span className="text-accent">.</span></h1>
-        </Link>
+    <header className="proof relative z-[var(--z-sticky)]">
+      <div className="container flex h-[72px] items-center justify-between gap-6 lg:h-24">
+        <Wordmark />
 
-        {/* Desktop nav and hire me button */}
-        <div className="hidden xl:flex items-center gap-8">
+        {/* Desktop nav */}
+        <div className="hidden lg:block">
           <Nav />
-          <Link href={"/contact"}>
-            <Button>Hire me</Button>
-          </Link>
         </div>
 
-        {/* Mobile nav */}
-        <div className="xl:hidden">
-          <MobileNav />
+        <div className="flex items-center gap-5">
+          <Availability />
+          <HireLink className="btn hidden lg:inline-flex" />
+          <div className="lg:hidden">
+            <MobileNav />
+          </div>
         </div>
       </div>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;
