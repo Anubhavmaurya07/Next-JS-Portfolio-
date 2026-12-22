@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anubhav Maurya, Full Stack Developer: CV</title>
+<meta name="author" content="Anubhav Maurya">
+<style>
+  /* Print CV in the site's Studio look: Hedvig for names, Geist for text, ink
+     rules, orange for the drawn lines only. Build with `node docs/cv/build.mjs`. */
+  @font-face { font-family: Hedvig; src: url("hedvig-latin.woff2") format("woff2"); }
+  @font-face { font-family: Geist; font-weight: 400; src: url("../../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf"); }
+  @font-face { font-family: Geist; font-weight: 500; src: url("../../node_modules/geist/dist/fonts/geist-sans/Geist-Medium.ttf"); }
+  @page { size: A4; margin: 0; }
+  :root { --ink: #030e1a; --ink-2: #2f3943; --muted: #58626a; --rule: #c4cccf; --accent: #e97219; --dates: 28.5mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 210mm; padding: 11mm 13mm 9mm; font: 400 8.4pt/1.36 Geist, sans-serif; color: var(--ink-2); font-variant-ligatures: none; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  header { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; align-items: end; }
+  h1 { white-space: nowrap; font: 400 26pt/1 Hedvig, serif; letter-spacing: -0.015em; color: var(--ink); }
+  .role { margin-top: 1.4mm; font-size: 10pt; color: var(--ink); }
+  address { font-style: normal; display: grid; grid-template-columns: auto auto; column-gap: 6mm; row-gap: .3mm; font-size: 8pt; }
+  .measure { margin-top: 2.8mm; height: 2.4mm; border: solid var(--accent); border-width: 0 .25mm; display: flex; align-items: center; }
+  .measure::before { content: ""; flex: 1; height: .25mm; background: var(--accent); }
+  .summary { margin-top: 2.2mm; font-size: 8.9pt; line-height: 1.4; color: var(--ink); }
+  h2 { margin-top: 4mm; padding-bottom: .7mm; border-bottom: .25mm solid var(--ink); font: 400 12pt/1.15 Hedvig, serif; color: var(--ink); break-after: avoid; }
+  .row { display: grid; grid-template-columns: var(--dates) 1fr; margin-top: 1.7mm; break-inside: avoid; }
+  .row + .row { margin-top: 2.3mm; }
+  .when { white-space: nowrap; font-size: 7.6pt; line-height: 1.59; color: var(--muted); font-variant-numeric: tabular-nums; }
+  h3 { font: 500 8.9pt/1.36 Geist, sans-serif; color: var(--ink); }
+  h3 span { font-weight: 400; color: var(--ink-2); }
+  ul { list-style: none; margin-top: .3mm; }
+  li { position: relative; padding-left: 4mm; margin-top: .35mm; }
+  li::before { content: ""; position: absolute; left: 0; top: .66em; width: 2mm; height: .35mm; background: var(--accent); }
+  b { font-weight: 500; color: var(--ink); }
+  .skills .row, .skills .row + .row { margin-top: .5mm; }
+  .skills h2 + .row { margin-top: 1.6mm; }
+  .skills .when { font-size: 8.4pt; line-height: 1.36; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Anubhav Maurya</h1>
+    <p class="role">Full Stack Developer</p>
+  </div>
+  <address>
+    <span>Mumbai, India</span>
+    <a href="https://anubhav-portfolio-zeta.vercel.app">anubhav-portfolio-zeta.vercel.app</a>
+    <a href="tel:+917068220038">+91 7068220038</a>
+    <a href="https://www.linkedin.com/in/anubhav-maurya-663593248/">linkedin.com/in/anubhav-maurya-663593248</a>
+    <a href="mailto:amanubhav8521@gmail.com">amanubhav8521@gmail.com</a>
+    <a href="https://github.com/Anubhavmaurya07">github.com/Anubhavmaurya07</a>
+  </address>
+</header>
+<div class="measure" aria-hidden="true"></div>
+
+<p class="summary">Full stack developer (React, Next.js, Node.js, MongoDB) with 3+ years of experience. I build and maintain a travel company's ERP, sales CRM, staff app and flight booking engine, used every day across five branches in three countries, and take on freelance website and software projects for clients in India and abroad.</p>
+
+<section>
+  <h2>Experience</h2>
+  <div class="row">
+    <p class="when">Apr 2026 – Present</p>
+    <div>
+      <h3>Senior Software Engineer, <span>Travkings Tours and Travels</span></h3>
+      <ul>
+        <li>Own the full product suite end to end: travel ERP, sales CRM, internal communications app and booking website.</li>
+        <li><b>KBiz-360 ERP:</b> multi-branch, multi-currency double-entry accounting with seven voucher types, GST/TDS/TCS handling, financial reports, bank reconciliation and IATA BSP statement import.</li>
+        <li><b>Sales CRM:</b> enquiry-to-booking workflow on a 43-entity Express and Mongoose backend, with branded PDF proposals and invoices, Microsoft Graph email, a WhatsApp Business webhook and BullMQ workers. Pushes bookings and payments into the ERP as accounting vouchers.</li>
+        <li><b>Smart Connect:</b> chat and geofenced attendance app for iOS, Android and web (React Native, Expo), with offline storage and an iOS widget, published on the Play Store.</li>
+        <li><b>Booking Engine:</b> B2C flight booking integrated end to end with a GDS supplier API (search, fare rules, booking, PNR polling, ticketing), deployed on AWS EC2 behind nginx and pm2.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <p class="when">Oct 2026 – Present</p>
+    <div>
+      <h3>Freelance Web Developer, <span>clients in Dubai and the Gulf, and my own store</span></h3>
+      <ul>
+        <li><b>Off Route (Dubai):</b> Next.js brand website with an interactive 3D product bottle and a scroll-driven photo and video story (in progress).</li>
+        <li><b>SFR Management Solutions:</b> 8-page redesign of a certification and audit consultancy website in two design directions, with desktop and mobile previews (HTML, CSS, JavaScript, Python build script, Netlify).</li>
+        <li><b>Gulf consulting firm:</b> video-led website with separate desktop and phone films, built with my own Swift video tools (compose, transcode, upscale, glitch check) and hosted on Cloudflare Pages.</li>
+        <li><b>The Wearable Art:</b> redesign prototype of my Shopify jewellery store (300+ products) on its live product data.</li>
+        <li><b>Meta ad creatives:</b> Reels, carousel and image ads for my web studio, rendered with Swift and headless Chrome.</li>
+        <li><b>Bawa Fitness and DaylyBody:</b> designed both websites end to end; for DaylyBody also configured Shopify and integrated Razorpay payments.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <p class="when">May 2025 – Apr 2026</p>
+    <div>
+      <h3>Full-Stack MERN Developer, <span>Binny's Jewellery Pvt Ltd</span></h3>
+      <ul>
+        <li>Built and optimised REST APIs, improving response time by 35–40%.</li>
+        <li>Implemented MongoDB aggregation pipelines, indexing and query optimisation; Redux / React Query for state and API caching.</li>
+        <li>Improved frontend performance with code splitting, lazy loading and memoisation; added authentication and role-based access control.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <p class="when">Jun 2024 – Dec 2024</p>
+    <div>
+      <h3>Frontend Developer (Intern), <span>Xircls Pvt Ltd</span></h3>
+      <ul><li>Built reusable React components and turned Figma designs into responsive, accessible layouts; reduced unnecessary re-renders.</li></ul>
+    </div>
+  </div>
+  <div class="row">
+    <p class="when">Jan 2024 – May 2024</p>
+    <div>
+      <h3>Backend Developer (Intern), <span>Digilateral Solution</span></h3>
+      <ul><li>Built REST APIs with Node.js and Express, JWT authentication and MongoDB CRUD on an MVC architecture.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Project</h2>
+  <div class="row">
+    <p class="when">2026</p>
+    <div>
+      <h3>Pixora, <span>social platform backend, <a href="https://github.com/Anubhavmaurya07/Pixora">github.com/Anubhavmaurya07/Pixora</a></span></h3>
+      <ul><li>BullMQ and Redis queues for likes, follows and notification fan-out; cursor-based pagination, Redis caching, Socket.io, PostgreSQL with Prisma.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+  <div class="row"><p class="when">Frontend</p><p>JavaScript, TypeScript, React, Next.js, Redux / RTK Query, Tailwind CSS, Material UI, React Native</p></div>
+  <div class="row"><p class="when">Backend</p><p>Node.js, Express, MongoDB, PostgreSQL, Prisma, Redis, BullMQ, REST APIs, JWT auth</p></div>
+  <div class="row"><p class="when">Other</p><p>Shopify, Swift (AVFoundation), AWS EC2, nginx, Netlify, Cloudflare Pages, Git</p></div>
+  <div class="row"><p class="when">Languages</p><p>English, Hindi</p></div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="row"><p class="when">2022 – 2025</p><h3>BSc Information Technology, <span>University of Mumbai, 9.6 CGPA</span></h3></div>
+  <div class="row" style="margin-top:.9mm"><p class="when">2020 – 2022</p><h3>CBSE Class XII, <span>Children Senior Secondary School, Azamgarh, 88%</span></h3></div>
+</section>
+</body>
+</html>
